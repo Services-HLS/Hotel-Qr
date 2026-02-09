@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Hotel Food Ordering - Dark Luxury Theme
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark Luxury Theme - Deep Charcoal with Gold Accents */
+    --background: 0 0% 10%;
+    --foreground: 45 10% 95%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 45 10% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 45 10% 95%;
+
+    --primary: 43 74% 52%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 45 10% 90%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 43 74% 52%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 43 74% 52%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors for status indicators */
+    --status-new: 45 100% 50%;
+    --status-preparing: 210 100% 55%;
+    --status-ready: 142 70% 45%;
+    --status-delivered: 0 0% 50%;
+
+    /* Glass effect variables */
+    --glass-bg: 0 0% 15% / 0.7;
+    --glass-border: 0 0% 25%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 45 10% 90%;
+    --sidebar-primary: 43 74% 52%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 45 10% 90%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 43 74% 52%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 45 10% 95%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 45 10% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 45 10% 95%;
+
+    --primary: 43 74% 52%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 45 10% 90%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 43 74% 52%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 43 74% 52%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 45 10% 90%;
+    --sidebar-primary: 43 74% 52%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 45 10% 90%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 43 74% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Glass card effect */
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-xl border border-border/50 rounded-xl;
+  }
+
+  /* Premium button with gold gradient */
+  .btn-premium {
+    @apply bg-gradient-to-r from-primary to-amber-500 text-primary-foreground 
+           font-semibold px-6 py-3 rounded-lg 
+           shadow-lg shadow-primary/25 
+           hover:shadow-xl hover:shadow-primary/40 
+           transition-all duration-300 
+           hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Status badge styling */
+  .status-new {
+    @apply bg-yellow-500/20 text-yellow-400 border-yellow-500/30;
+  }
+  
+  .status-preparing {
+    @apply bg-blue-500/20 text-blue-400 border-blue-500/30;
+  }
+  
+  .status-ready {
+    @apply bg-green-500/20 text-green-400 border-green-500/30;
+  }
+
+  .status-delivered {
+    @apply bg-muted text-muted-foreground border-muted;
+  }
+
+  /* Pulse animation for new orders */
+  .pulse-gold {
+    animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(43 74% 52% / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 12px hsl(43 74% 52% / 0);
+    }
+  }
+}
+
+/* Thermal print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12px !important;
+    width: 80mm !important;
+    margin: 0 !important;
+    padding: 5mm !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-order {
+    page-break-after: always;
+    border-bottom: 1px dashed black;
+    padding-bottom: 5mm;
+    margin-bottom: 5mm;
+  }
+
+  h1, h2, h3 {
+    font-size: 14px !important;
+    margin: 2mm 0 !important;
+  }
+
+  .print-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #ccc;
+    padding: 1mm 0;
+  }
+}
